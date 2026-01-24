@@ -118,8 +118,9 @@ function shop_class:get_refill()
 	local refill_pos = self:get_refill_pos()
 	if refill_pos then
 		local refill = api.get_object(refill_pos)
-		if not refill or not refill:is_owner(self:get_owner()) then
+		if not refill or not refill:is_a(smartshop.storage_class) or not refill:is_owner(self:get_owner()) then
 			self:set_refill_pos()
+			return
 		end
 		return refill
 	end
